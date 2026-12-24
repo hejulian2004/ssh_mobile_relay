@@ -1,0 +1,6 @@
+.env
+*.local
+*.out
+*.test
+dist/
+bin/
