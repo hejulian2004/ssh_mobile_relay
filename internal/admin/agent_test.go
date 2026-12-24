@@ -43,3 +43,55 @@ func TestAgentForwardsOnlyManagementCredentials(t *testing.T) {
 		t.Fatal(w.Code)
 	}
 }
+
+// TestAgentHandlerFailClosedCases verifies unconfigured gateway, invalid account IDs,
+// upstream redirects, non-200 statuses, invalid JSON, and transport failures all fail closed.
+func TestAgentHandlerFailClosedCases(t *testing.T) {
+	unconfigured := NewServer(Config{})
+	defer unconfigured.Close()
+	w := httptest.NewRecorder()
+	unconfigured.agentHandler(w, httptest.NewRequest(http.MethodGet, agentPrefix+"accounts", nil))
+	if w.Code != http.StatusServiceUnavailable {
+		t.Fatalf("expected 503 when unconfigured, got %d", w.Code)
+	}
+
+	gw := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		switch r.URL.Path {
+		case "/internal/agent/v1/redirect":
+			http.Redirect(w, r, "/internal/agent/v1/accounts", http.StatusFound)
+		case "/internal/agent/v1/bad-status":
+			http.Error(w, "boom", http.StatusBadGateway)
+		case "/internal/agent/v1/bad-json":
+			_, _ = w.Write([]byte("{not-json"))
+		default:
+			http.NotFound(w, r)
+		}
+	}))
+	defer gw.Close()
+	s := NewServer(Config{AgentGatewayURL: gw.URL, AgentInternalToken: "internal"})
+	defer s.Close()
+
+	badAcct := httptest.NewRequest(http.MethodPost, agentPrefix+"accounts/invalid/stop", nil)
+	badAcct.SetPathValue("account", "invalid")
+	w = httptest.NewRecorder()
+	s.agentHandler(w, badAcct)
+	if w.Code != http.StatusBadRequest {
+		t.Fatalf("expected 400 on invalid account id, got %d", w.Code)
+	}
+
+	for _, path := range []string{"redirect", "bad-status", "bad-json"} {
+		w = httptest.NewRecorder()
+		s.agentHandler(w, httptest.NewRequest(http.MethodGet, agentPrefix+path, nil))
+		if w.Code != http.StatusServiceUnavailable {
+			t.Fatalf("%s: expected 503, got %d", path, w.Code)
+		}
+	}
+
+	dead := NewServer(Config{AgentGatewayURL: "http://127.0.0.1:1", AgentInternalToken: "internal"})
+	defer dead.Close()
+	w = httptest.NewRecorder()
+	dead.agentHandler(w, httptest.NewRequest(http.MethodGet, agentPrefix+"accounts", nil))
+	if w.Code != http.StatusServiceUnavailable {
+		t.Fatalf("expected 503 on unreachable gateway, got %d", w.Code)
+	}
+}
