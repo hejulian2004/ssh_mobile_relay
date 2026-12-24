@@ -87,4 +87,3 @@ jobs:
         run: |
           docker build -f Dockerfile.relay -t ssh-mobile-relay:test .
           docker build -f Dockerfile.admin -t ssh-mobile-relay-admin:test .
-          docker build -f Dockerfile.agent-gateway -t ssh-mobile-relay-agent-gateway:test .

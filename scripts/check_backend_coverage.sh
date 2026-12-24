@@ -37,7 +37,7 @@ fi
 
 {
   sed -n '1p' "$RAW_PROFILE"
-  sed -n '2,$p' "$RAW_PROFILE" | grep -vE '\.pb\.go:|/cmd/(relay|admin|agent-gateway|sandbox-orchestrator|relay-v2-descriptor-check)/main\.go:|/internal/telemetry/generated/'
+  sed -n '2,$p' "$RAW_PROFILE" | grep -vE '\.pb\.go:|/cmd/(relay|admin|relay-v2-descriptor-check)/main\.go:|/internal/telemetry/generated/'
 } > "$FILTERED_PROFILE"
 
 {

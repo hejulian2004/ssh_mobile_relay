@@ -102,8 +102,8 @@ def build_release_notes(
     if (meta.previous_tag or "").strip():
         info.append(f"- 基线版本：`{meta.previous_tag.strip()}`")
     info.extend([
-        f"- 二进制产物：`ssh_mobile_relay-{meta.tag}-linux-amd64.tar.gz`、`ssh_mobile_relay-{meta.tag}-linux-arm64.tar.gz`（含 `relay`、`admin`、`agent-gateway`、`sandbox-orchestrator`，校验：`sha256sum -c SHA256SUMS.txt`）",
-        f"- 容器镜像：`ghcr.io/hejulian2004/ssh_mobile_relay:{meta.tag}`、`ghcr.io/hejulian2004/ssh_mobile_relay_admin:{meta.tag}`、`ghcr.io/hejulian2004/ssh_mobile_relay_agent_gateway:{meta.tag}`（另同步 `:latest`）",
+        f"- 二进制产物：`ssh_mobile_relay-{meta.tag}-linux-amd64.tar.gz`、`ssh_mobile_relay-{meta.tag}-linux-arm64.tar.gz`（含 `relay`、`admin`，校验：`sha256sum -c SHA256SUMS.txt`）",
+        f"- 容器镜像：`ghcr.io/hejulian2004/ssh_mobile_relay:{meta.tag}`、`ghcr.io/hejulian2004/ssh_mobile_relay_admin:{meta.tag}`（另同步 `:latest`）",
     ])
     _append_section(lines, "### 构建与产物说明", info)
     return "\n".join(lines) + "\n"

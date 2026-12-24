@@ -107,7 +107,7 @@ jobs:
           stage="$RUNNER_TEMP/release-linux-$GOARCH"
           pkg="$stage/pkg"
           mkdir -p "$pkg"
-          for bin in relay admin agent-gateway sandbox-orchestrator; do
+          for bin in relay admin; do
             CGO_ENABLED=0 GOOS=linux GOARCH="$GOARCH" \
               go build -trimpath -ldflags='-s -w' -o "$pkg/$bin" "./cmd/$bin"
           done
@@ -135,8 +135,6 @@ jobs:
             image: ssh_mobile_relay
           - dockerfile: Dockerfile.admin
             image: ssh_mobile_relay_admin
-          - dockerfile: Dockerfile.agent-gateway
-            image: ssh_mobile_relay_agent_gateway
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:

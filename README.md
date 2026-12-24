@@ -23,8 +23,8 @@ This module hosts the standalone Go services for SSH Mobile (`cmd/`):
      store and optional Redis ingest buffer through `internal/telemetry`; those
      are not Relay state.
 
-3. **Cloud Agent Services** (`cmd/agent-gateway`, `internal/agentgw`, `cmd/sandbox-orchestrator`, `internal/sandbox`):
-   - Overlaid via `compose.agent.yaml` and Caddy `/v3/agent/*`. See [`apps/agent_sandbox_server/README.md`](../apps/agent_sandbox_server/README.md) for deployment and environment variables.
+3. **Cloud Agent Reverse Proxy** (`internal/admin/agent.go`):
+   - Proxies `/api/admin/v1/agent/*` requests to `ADMIN_AGENT_GATEWAY_URL`. The Cloud Agent control plane, sandbox orchestrator, and Dart sandbox runtime now live in [`hejulian2004/ssh_mobile_cloud_agent`](https://github.com/hejulian2004/ssh_mobile_cloud_agent) (mounted as `../cloud_agent/` in `ssh_mobile`).
    - `cmd/relay-v2-descriptor-check` is a contract-verification utility, not a deployed service.
 
 The React + Vite + TypeScript administration console lives in

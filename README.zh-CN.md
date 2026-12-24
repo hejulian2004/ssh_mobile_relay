@@ -22,8 +22,8 @@
      启用 Telemetry 时，Admin 进程通过 `internal/telemetry` 使用隔离的
      Analytics MySQL 与可选 Redis 写入缓冲；这些不是 Relay 业务状态。
 
-3. **云端 Agent 服务** (`cmd/agent-gateway`、`internal/agentgw`、`cmd/sandbox-orchestrator`、`internal/sandbox`):
-   - 通过 `compose.agent.yaml` 与 Caddy `/v3/agent/*` 叠加部署，详情见 [`apps/agent_sandbox_server/README.md`](../apps/agent_sandbox_server/README.md)。
+3. **云端 Agent 管理反向代理** (`internal/admin/agent.go`):
+   - 将 `/api/admin/v1/agent/*` 请求代理至 `ADMIN_AGENT_GATEWAY_URL`。Cloud Agent 控制面、沙箱编排器与纯 Dart 沙箱服务端已拆分至独立仓库 [`hejulian2004/ssh_mobile_cloud_agent`](https://github.com/hejulian2004/ssh_mobile_cloud_agent)（在主仓库中挂载为 `../cloud_agent/`）。
    - `cmd/relay-v2-descriptor-check` 为协议描述符校验工具，不是常驻服务。
 
 React + Vite + TypeScript 前端控制台位于独立仓库 [`hejulian2004/ssh_mobile_front`](https://github.com/hejulian2004/ssh_mobile_front)（在主仓库中挂载为 `../front/`）。`contracts_vendor/telemetry/`、`protocol_vendor/relay_v2/` 及生成文件为只读镜像，由 [`hejulian2004/ssh_mobile`](https://github.com/hejulian2004/ssh_mobile) 单向同步；自动递增版本与 GHCR 镜像发布见 [`docs/RELEASE_INTEGRATION.md`](docs/RELEASE_INTEGRATION.md)。
