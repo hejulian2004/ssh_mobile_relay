@@ -137,7 +137,7 @@ Optional Relay runtime variables include `RELAY_SERVER_HEARTBEAT_INTERVAL`
 sessions (empty keeps process-memory sessions). Cloud Agent variables
 (`AGENT_*`, `ADMIN_AGENT_GATEWAY_URL`, `ORCHESTRATOR_*`, `SANDBOX_*`) are
 documented in [`compose.agent.yaml`](../compose.agent.yaml) and
-[`apps/agent_sandbox_server/README.md`](../apps/agent_sandbox_server/README.md).
+[`cloud_agent/README.md`](../cloud_agent/README.md).
 
 ## Local development diagnostics
 
