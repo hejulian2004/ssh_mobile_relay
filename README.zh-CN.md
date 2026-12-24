@@ -1,4 +1,4 @@
-> 最新更新时间：2026-12-23
+> 最新更新时间：2026-12-24
 
 # SSH Mobile 控制、Relay 与 Admin 后端服务
 
@@ -26,7 +26,7 @@
    - 通过 `compose.agent.yaml` 与 Caddy `/v3/agent/*` 叠加部署，详情见 [`apps/agent_sandbox_server/README.md`](../apps/agent_sandbox_server/README.md)。
    - `cmd/relay-v2-descriptor-check` 为协议描述符校验工具，不是常驻服务。
 
-React + Vite + TypeScript 前端控制台位于 `../front/`，在 Caddy 背后由 `front` 容器提供静态资源。
+React + Vite + TypeScript 前端控制台位于独立仓库 [`hejulian2004/ssh_mobile_front`](https://github.com/hejulian2004/ssh_mobile_front)（在主仓库中挂载为 `../front/`）。`contracts_vendor/telemetry/`、`protocol_vendor/relay_v2/` 及生成文件为只读镜像，由 [`hejulian2004/ssh_mobile`](https://github.com/hejulian2004/ssh_mobile) 单向同步；自动递增版本与 GHCR 镜像发布见 [`docs/RELEASE_INTEGRATION.md`](docs/RELEASE_INTEGRATION.md)。
 
 ## 接口列表
 

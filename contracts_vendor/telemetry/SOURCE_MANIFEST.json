@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "source_repo": "https://github.com/hejulian2004/ssh_mobile",
+  "source_commit": "786e644627e91972744999d11f9dad2ccd56803b",
+  "files": [
+    {
+      "path": "auth_proof_vectors.json",
+      "source_path": "contracts/telemetry/auth_proof_vectors.json",
+      "sha256": "8f6e0efbd14c9a553d43f7766812a2ef2e970b0cac44d196b10a393746ca28b9"
+    },
+    {
+      "path": "enroll_vectors.json",
+      "source_path": "contracts/telemetry/enroll_vectors.json",
+      "sha256": "48353b66c35d3e77d2e18d2bbee4c65b1198a34a4c1524e0342234d8f7ce0044"
+    },
+    {
+      "path": "error_codes.json",
+      "source_path": "contracts/telemetry/error_codes.json",
+      "sha256": "28824fec8e4a5aa01fdbbb66d5bc28c62e14910f3724e88dbf5ffb1158e28a46"
+    },
+    {
+      "path": "events.json",
+      "source_path": "contracts/telemetry/events.json",
+      "sha256": "93c6a9ad258fa401a35d707c29e4a3503ada68fd0e67d8ae83fbc17187a1c8fe"
+    },
+    {
+      "path": "policy.schema.json",
+      "source_path": "contracts/telemetry/policy.schema.json",
+      "sha256": "4f499ba8219ef7075dd3f88e14f62e2044f863c3a7be7aeb1dd53f3cb0632ac1"
+    }
+  ]
+}

@@ -42,7 +42,7 @@ func TestPolicyVersionContractBounds(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	policyPath := filepath.Join(filepath.Clean(filepath.Join(wd, "..", "..", "..")), "contracts", "telemetry", "policy.schema.json")
+	policyPath := filepath.Join(filepath.Clean(filepath.Join(wd, "..", "..")), "contracts_vendor", "telemetry", "policy.schema.json")
 	data, err := os.ReadFile(policyPath)
 	if err != nil {
 		t.Fatalf("read policy schema: %v", err)

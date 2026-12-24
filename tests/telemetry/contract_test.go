@@ -18,11 +18,11 @@ func TestTelemetryContractGeneratedCatalogMatchesFiles(t *testing.T) {
 	if err != nil {
 		t.Fatalf("failed to get working dir: %v", err)
 	}
-	rootDir := filepath.Clean(filepath.Join(wd, "..", "..", ".."))
-	eventsPath := filepath.Join(rootDir, "contracts", "telemetry", "events.json")
-	errorsPath := filepath.Join(rootDir, "contracts", "telemetry", "error_codes.json")
+	rootDir := filepath.Clean(filepath.Join(wd, "..", ".."))
+	eventsPath := filepath.Join(rootDir, "contracts_vendor", "telemetry", "events.json")
+	errorsPath := filepath.Join(rootDir, "contracts_vendor", "telemetry", "error_codes.json")
 	if !DefaultCatalogMatchesContract(eventsPath, errorsPath) {
-		t.Fatalf("generated telemetry catalog drifted from contracts/telemetry; regenerate with dart run tool/gen_telemetry_contract.dart")
+		t.Fatalf("generated telemetry catalog drifted from contracts_vendor/telemetry; regenerate in ssh_mobile with dart run tool/gen_telemetry_contract.dart")
 	}
 
 	// Both loaders agree on the event/error sets.
@@ -49,10 +49,10 @@ func TestTelemetryContractValidation(t *testing.T) {
 	if err != nil {
 		t.Fatalf("failed to get working dir: %v", err)
 	}
-	// wd is expected to be relay/internal/telemetry or relay
-	rootDir := filepath.Clean(filepath.Join(wd, "..", "..", ".."))
-	eventsPath := filepath.Join(rootDir, "contracts", "telemetry", "events.json")
-	errorsPath := filepath.Join(rootDir, "contracts", "telemetry", "error_codes.json")
+	// wd is expected to be tests/telemetry inside the standalone relay module.
+	rootDir := filepath.Clean(filepath.Join(wd, "..", ".."))
+	eventsPath := filepath.Join(rootDir, "contracts_vendor", "telemetry", "events.json")
+	errorsPath := filepath.Join(rootDir, "contracts_vendor", "telemetry", "error_codes.json")
 
 	catalog, err := LoadCatalogFromFiles(eventsPath, errorsPath)
 	if err != nil {

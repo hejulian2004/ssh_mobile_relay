@@ -1,0 +1,90 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  GO_VERSION: '1.27.5'
+
+jobs:
+  relay-quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      RELAY_TEST_MYSQL_DSN: "relay:relay@tcp(127.0.0.1:3306)/relay?parseTime=true&loc=UTC"
+      RELAY_TEST_REDIS_URL: "redis://127.0.0.1:6379/0"
+      TELEMETRY_TEST_MYSQL_DSN: "telemetry:telemetry@tcp(127.0.0.1:3307)/telemetry?parseTime=true&loc=UTC"
+      TELEMETRY_MYSQL_DSN: "telemetry:telemetry@tcp(127.0.0.1:3307)/telemetry?parseTime=true&loc=UTC"
+      TELEMETRY_TEST_REDIS_URL: "redis://127.0.0.1:6380/0"
+      TELEMETRY_REDIS_URL: "redis://127.0.0.1:6380/0"
+    services:
+      mysql:
+        image: mysql:8.4@sha256:b3b90af2a6552ae30c266fdb7d5dd55f3afb72404bb78d37fe8a23eb857fd3fb
+        env:
+          MYSQL_ROOT_PASSWORD: root
+          MYSQL_DATABASE: relay
+          MYSQL_USER: relay
+          MYSQL_PASSWORD: relay
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -urelay -prelay"
+          --health-interval=10s --health-timeout=5s --health-retries=15
+      redis:
+        image: redis:7-alpine@sha256:ff02b58f971e7d7d156a1267e283fcbbeee91773b6aa36c49dac28ecfe28eadf
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd="redis-cli ping"
+          --health-interval=10s --health-timeout=5s --health-retries=10
+      analytics-mysql:
+        image: mysql:8.4@sha256:b3b90af2a6552ae30c266fdb7d5dd55f3afb72404bb78d37fe8a23eb857fd3fb
+        env:
+          MYSQL_ROOT_PASSWORD: analytics-root-ci
+          MYSQL_DATABASE: telemetry
+          MYSQL_USER: telemetry
+          MYSQL_PASSWORD: telemetry
+        ports:
+          - 3307:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -utelemetry -ptelemetry"
+          --health-interval=10s --health-timeout=5s --health-retries=15
+      analytics-redis:
+        image: redis:7-alpine@sha256:ff02b58f971e7d7d156a1267e283fcbbeee91773b6aa36c49dac28ecfe28eadf
+        ports:
+          - 6380:6379
+        options: >-
+          --health-cmd="redis-cli ping"
+          --health-interval=10s --health-timeout=5s --health-retries=10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5
+        with:
+          go-version: ${{ env.GO_VERSION }}
+          cache-dependency-path: go.sum
+      - name: Check Go formatting
+        run: test -z "$(gofmt -l .)"
+      - name: Vet
+        run: go vet ./...
+      - name: Test with race detector
+        run: go test -count=1 -race ./...
+      - name: Run 90% Go and telemetry coverage gate
+        run: bash scripts/check_backend_coverage.sh
+      - name: Scan vulnerabilities
+        run: go run golang.org/x/vuln/cmd/govulncheck@v1.6.0 ./...
+      - name: Test release version and notes scripts
+        run: python3 scripts/test_release_scripts.py -v
+      - name: Build container images (smoke)
+        env:
+          DOCKER_BUILDKIT: '1'
+        run: |
+          docker build -f Dockerfile.relay -t ssh-mobile-relay:test .
+          docker build -f Dockerfile.admin -t ssh-mobile-relay-admin:test .
+          docker build -f Dockerfile.agent-gateway -t ssh-mobile-relay-agent-gateway:test .

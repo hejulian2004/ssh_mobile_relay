@@ -1,0 +1,142 @@
+{
+  "schema_version": 1,
+  "source_repo": "https://github.com/hejulian2004/ssh_mobile",
+  "source_commit": "786e644627e91972744999d11f9dad2ccd56803b",
+  "files": [
+    {
+      "path": "relay_v2.proto",
+      "source_path": "protocol/proto/relay/v2/relay_v2.proto",
+      "sha256": "07e8d7d227194f8ca7c8057ea8c1ca9cb75bad3f38551d732747abfb17741b4a"
+    },
+    {
+      "path": "relay_v2_testdata/connectivity_answer.control.bin",
+      "source_path": "protocol/relay_v2_testdata/connectivity_answer.control.bin",
+      "sha256": "eb9270226a1df80a7f7fb6ea028b5388e020326e369e7ee789ff27a096431234"
+    },
+    {
+      "path": "relay_v2_testdata/connectivity_offer.control.bin",
+      "source_path": "protocol/relay_v2_testdata/connectivity_offer.control.bin",
+      "sha256": "1896b3021914fc46dd055dfea109ef707d382f83bd3471ae1775f0c6e3b9a6f8"
+    },
+    {
+      "path": "relay_v2_testdata/discovery_ack.control.bin",
+      "source_path": "protocol/relay_v2_testdata/discovery_ack.control.bin",
+      "sha256": "05631052761ec35967cad90c91037a069ea830cd14c32fc0e1cf6949bb5dba0a"
+    },
+    {
+      "path": "relay_v2_testdata/discovery_publish.control.bin",
+      "source_path": "protocol/relay_v2_testdata/discovery_publish.control.bin",
+      "sha256": "3df99185574d16125c297f78de19a17803e35174acdca3906dbae3cc7965b8de"
+    },
+    {
+      "path": "relay_v2_testdata/generate_fixtures.py",
+      "source_path": "protocol/relay_v2_testdata/generate_fixtures.py",
+      "sha256": "82956d7a4eae1082e2b0efc127ccc0239e2f856597795ea2e701458718a86da9"
+    },
+    {
+      "path": "relay_v2_testdata/heartbeat.control.bin",
+      "source_path": "protocol/relay_v2_testdata/heartbeat.control.bin",
+      "sha256": "bab2bb8a9fdc1d9294dde39fbf386eb5db253cb04515c679a350bcd75be2f1bd"
+    },
+    {
+      "path": "relay_v2_testdata/heartbeat_ack.control.bin",
+      "source_path": "protocol/relay_v2_testdata/heartbeat_ack.control.bin",
+      "sha256": "467f7dabad499a4e067aecc81fe70e61b1e59b5364c3c560e526f517af5eea1f"
+    },
+    {
+      "path": "relay_v2_testdata/incoming_relay_reservation.control.bin",
+      "source_path": "protocol/relay_v2_testdata/incoming_relay_reservation.control.bin",
+      "sha256": "5ad2fa37390c6d729c7501e83142b9db28624097dcd4769fbfebfcf73b650031"
+    },
+    {
+      "path": "relay_v2_testdata/manifest.json",
+      "source_path": "protocol/relay_v2_testdata/manifest.json",
+      "sha256": "b0f0be058d2d48b50c04a192292bac0ba772a7eb48c954870ebd80da791b8872"
+    },
+    {
+      "path": "relay_v2_testdata/peer_available_hint.control.bin",
+      "source_path": "protocol/relay_v2_testdata/peer_available_hint.control.bin",
+      "sha256": "927e89f6f2c4046b7ee4744258e462f9eb1d61f4d2bc0ac4d21ba22957c97346"
+    },
+    {
+      "path": "relay_v2_testdata/peer_unavailable_hint.control.bin",
+      "source_path": "protocol/relay_v2_testdata/peer_unavailable_hint.control.bin",
+      "sha256": "ca667549910fd3ddafb30e8c8af2ca9dd73b094f8987f55542429be5afeb6c6d"
+    },
+    {
+      "path": "relay_v2_testdata/presence_hint_snapshot.control.bin",
+      "source_path": "protocol/relay_v2_testdata/presence_hint_snapshot.control.bin",
+      "sha256": "5865f10c474f9a26430869d47f6c3124a9f3e17fdc6c884af5de10e76d588515"
+    },
+    {
+      "path": "relay_v2_testdata/protocol_error.control.bin",
+      "source_path": "protocol/relay_v2_testdata/protocol_error.control.bin",
+      "sha256": "e050a829212dd907573a77c52ca7def7094b970d66c647ccd26ae1aa4134c183"
+    },
+    {
+      "path": "relay_v2_testdata/ready.control.bin",
+      "source_path": "protocol/relay_v2_testdata/ready.control.bin",
+      "sha256": "bdd411ff8623f98d0b19cda5b88d47a805253d153e6c2f9e35e6cc4b2a19ab0f"
+    },
+    {
+      "path": "relay_v2_testdata/realtime_signal.control.bin",
+      "source_path": "protocol/relay_v2_testdata/realtime_signal.control.bin",
+      "sha256": "91794ecae4e4da36969a17447ce0025f0a8300ae5169097fc179567d6b68388e"
+    },
+    {
+      "path": "relay_v2_testdata/realtime_signal_forwarded.control.bin",
+      "source_path": "protocol/relay_v2_testdata/realtime_signal_forwarded.control.bin",
+      "sha256": "4dfd2d4dfdf458ce487de77ed25a98caf4fb0adc2ad7cf60b3f54b8064e7aa7f"
+    },
+    {
+      "path": "relay_v2_testdata/relay_data_close.data.bin",
+      "source_path": "protocol/relay_v2_testdata/relay_data_close.data.bin",
+      "sha256": "966fa79bf6b50622a8c797a3cf0544e1998a22ac95990da56158d3dd22398899"
+    },
+    {
+      "path": "relay_v2_testdata/relay_data_connect.data.bin",
+      "source_path": "protocol/relay_v2_testdata/relay_data_connect.data.bin",
+      "sha256": "b19eef2b696e2863fb3b37f1b5b6fee592bce4f524033b35c0f2cb1aa180248a"
+    },
+    {
+      "path": "relay_v2_testdata/relay_data_payload.data.bin",
+      "source_path": "protocol/relay_v2_testdata/relay_data_payload.data.bin",
+      "sha256": "3978f345aaf0262590266585c5a4084a6c4b83a6e48cf0e8f4d3ce9146f5331d"
+    },
+    {
+      "path": "relay_v2_testdata/relay_reserve_request.control.bin",
+      "source_path": "protocol/relay_v2_testdata/relay_reserve_request.control.bin",
+      "sha256": "3bad8309d376bb320e5d087c3e1457c60b78dee3332b86a3c43be38d97ec6d7d"
+    },
+    {
+      "path": "relay_v2_testdata/relay_reserve_response.control.bin",
+      "source_path": "protocol/relay_v2_testdata/relay_reserve_response.control.bin",
+      "sha256": "63343c2fa62bdd7eaca9b3b3522014a9997344d4ef04f575cde760faebd4bca2"
+    },
+    {
+      "path": "relay_v2_testdata/resolve_not_ready.control.bin",
+      "source_path": "protocol/relay_v2_testdata/resolve_not_ready.control.bin",
+      "sha256": "57b9de401a1a0a3259f117f5ca45a3d1923319bc44a4abcb42e509bc9ceb200e"
+    },
+    {
+      "path": "relay_v2_testdata/resolve_offline.control.bin",
+      "source_path": "protocol/relay_v2_testdata/resolve_offline.control.bin",
+      "sha256": "54747890d80ae03af23561aa10644fbb15fac3394dbde25020c8947ed20c3843"
+    },
+    {
+      "path": "relay_v2_testdata/resolve_ready.control.bin",
+      "source_path": "protocol/relay_v2_testdata/resolve_ready.control.bin",
+      "sha256": "ebf8049d81f69855aae2d2a4d4ef6e10f44022774c82c35eaf1e7912b787ac3c"
+    },
+    {
+      "path": "relay_v2_testdata/resolve_unknown.control.bin",
+      "source_path": "protocol/relay_v2_testdata/resolve_unknown.control.bin",
+      "sha256": "d68b79a53739e4bb973a100ed355ea2dfe9b8d02c0ace39513a325ccba7dd8d8"
+    },
+    {
+      "path": "relay_v2_testdata/session_sequence.golden.json",
+      "source_path": "protocol/relay_v2_testdata/session_sequence.golden.json",
+      "sha256": "1ff1724a87f7c06d52f4753ad2eeecb815b89422304eefc269e6534ab0ca0bb7"
+    }
+  ]
+}

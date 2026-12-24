@@ -13,10 +13,9 @@ func TestTelemetryArchitectureBoundaries(t *testing.T) {
 		t.Fatalf("failed to get working dir: %v", err)
 	}
 
-	// Tests live under relay/tests; resolve the repository root explicitly so
-	// this structural assertion remains valid after test-root isolation.
-	repoRoot := filepath.Clean(filepath.Join(wd, "..", "..", ".."))
-	relayInternalDir := filepath.Join(repoRoot, "relay", "internal")
+	// Tests live under tests/telemetry; resolve the standalone module's
+	// internal directory explicitly.
+	relayInternalDir := filepath.Clean(filepath.Join(wd, "..", "..", "internal"))
 
 	forbiddenRelayImport := "github.com/ssh-mobile/relay" + "/internal/telemetry"
 	forbiddenTelemetryImport := "github.com/ssh-mobile/relay" + "/internal/relay"

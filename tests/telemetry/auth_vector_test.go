@@ -23,9 +23,8 @@ type authVectorFile struct {
 func TestAuthProofGoldenVectors(t *testing.T) {
 	// Find auth_proof_vectors.json relative to repository root or test location
 	candidates := []string{
-		"../../../contracts/telemetry/auth_proof_vectors.json",
-		"../../contracts/telemetry/auth_proof_vectors.json",
-		"contracts/telemetry/auth_proof_vectors.json",
+		"../../contracts_vendor/telemetry/auth_proof_vectors.json",
+		"contracts_vendor/telemetry/auth_proof_vectors.json",
 	}
 
 	var vectorData []byte

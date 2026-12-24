@@ -35,9 +35,8 @@ type enrollVectorFile struct {
 // matches Relay's exact Ed25519 proof transcript and unpadded base64url encoding.
 func TestEnrollmentGoldenVectors(t *testing.T) {
 	candidates := []string{
-		"../../../contracts/telemetry/enroll_vectors.json",
-		"../../contracts/telemetry/enroll_vectors.json",
-		"contracts/telemetry/enroll_vectors.json",
+		"../../contracts_vendor/telemetry/enroll_vectors.json",
+		"contracts_vendor/telemetry/enroll_vectors.json",
 	}
 
 	var data []byte

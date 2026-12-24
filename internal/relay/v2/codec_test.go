@@ -15,7 +15,7 @@ import (
 	"google.golang.org/protobuf/proto"
 )
 
-// manifest mirrors protocol/relay_v2_testdata/manifest.json. expect values are
+// manifest mirrors protocol_vendor/relay_v2/relay_v2_testdata/manifest.json. expect values are
 // kept as json.RawMessage-free `any` so each fixture assertion can pull exactly
 // the keys it needs with a shared helper set.
 type manifest struct {
@@ -34,7 +34,7 @@ type fixture struct {
 }
 
 // findRepoRoot walks up from the test's working directory (the package source
-// dir) until it finds protocol/relay_v2_testdata/manifest.json.
+// dir) until it finds protocol_vendor/relay_v2/relay_v2_testdata/manifest.json.
 func findRepoRoot(t *testing.T) string {
 	t.Helper()
 	dir, err := os.Getwd()
@@ -42,12 +42,12 @@ func findRepoRoot(t *testing.T) string {
 		t.Fatalf("getwd: %v", err)
 	}
 	for {
-		if _, err := os.Stat(filepath.Join(dir, "protocol", "relay_v2_testdata", "manifest.json")); err == nil {
+		if _, err := os.Stat(filepath.Join(dir, "protocol_vendor", "relay_v2", "relay_v2_testdata", "manifest.json")); err == nil {
 			return dir
 		}
 		parent := filepath.Dir(dir)
 		if parent == dir {
-			t.Fatal("repo root (protocol/relay_v2_testdata/manifest.json) not found")
+			t.Fatal("repo root (protocol_vendor/relay_v2/relay_v2_testdata/manifest.json) not found")
 		}
 		dir = parent
 	}
@@ -55,7 +55,7 @@ func findRepoRoot(t *testing.T) string {
 
 func mustLoadManifest(t *testing.T) *manifest {
 	t.Helper()
-	path := filepath.Join(findRepoRoot(t), "protocol", "relay_v2_testdata", "manifest.json")
+	path := filepath.Join(findRepoRoot(t), "protocol_vendor", "relay_v2", "relay_v2_testdata", "manifest.json")
 	data, err := os.ReadFile(path)
 	if err != nil {
 		t.Fatalf("read manifest: %v", err)
@@ -201,7 +201,7 @@ func TestGoldenFixtures(t *testing.T) {
 	for _, fx := range m.Fixtures {
 		fx := fx
 		t.Run(fx.Name, func(t *testing.T) {
-			data, err := os.ReadFile(filepath.Join(root, "protocol", "relay_v2_testdata", fx.File))
+			data, err := os.ReadFile(filepath.Join(root, "protocol_vendor", "relay_v2", "relay_v2_testdata", fx.File))
 			if err != nil {
 				t.Fatalf("read fixture: %v", err)
 			}

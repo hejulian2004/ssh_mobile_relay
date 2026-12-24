@@ -1,4 +1,4 @@
-> Last updated: 2026-12-23
+> Last updated: 2026-12-24
 
 # SSH Mobile Control, Relay, and Admin Backend Services
 
@@ -27,7 +27,14 @@ This module hosts the standalone Go services for SSH Mobile (`cmd/`):
    - Overlaid via `compose.agent.yaml` and Caddy `/v3/agent/*`. See [`apps/agent_sandbox_server/README.md`](../apps/agent_sandbox_server/README.md) for deployment and environment variables.
    - `cmd/relay-v2-descriptor-check` is a contract-verification utility, not a deployed service.
 
-The React + Vite + TypeScript administration console is in `../front/` and is served as static assets by the `front` Compose service behind Caddy.
+The React + Vite + TypeScript administration console lives in
+[`hejulian2004/ssh_mobile_front`](https://github.com/hejulian2004/ssh_mobile_front)
+(mounted as `../front/` in `ssh_mobile`). `contracts_vendor/telemetry/`,
+`protocol_vendor/relay_v2/`, and generated protobuf/catalog files are
+read-only mirrors synced from
+[`hejulian2004/ssh_mobile`](https://github.com/hejulian2004/ssh_mobile).
+See [`docs/RELEASE_INTEGRATION.md`](docs/RELEASE_INTEGRATION.md) for automated
+binary and GHCR releases.
 
 ## Endpoints
 
